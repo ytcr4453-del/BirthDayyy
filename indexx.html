@@ -1,0 +1,795 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday My Sundas ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Dancing+Script:wght@600;700&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg,
+        #ff758c, #ff7eb3, #c084fc, #f5a6d4);
+    background-size: 300% 300%;
+    animation: gradient 12s ease infinite;
+    color: white;
+    overflow-x: hidden;
+}
+
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.container {
+    width: 92%;
+    max-width: 750px;
+    margin: 40px auto;
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.17);
+    backdrop-filter: blur(15px);
+    border: 1px solid rgba(255,255,255,0.4);
+    box-shadow: 0 15px 50px rgba(0,0,0,0.2);
+    position: relative;
+    z-index: 2;
+    animation: appear 1.5s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.top {
+    font-size: 13px;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(30px, 7vw, 52px);
+    text-shadow: 2px 4px 10px rgba(0,0,0,.2);
+}
+
+.name {
+    font-family: 'Dancing Script', cursive;
+    font-size: clamp(55px, 12vw, 85px);
+    color: #fff3a6;
+    margin: 10px 0;
+    text-shadow: 2px 3px 12px rgba(0,0,0,.2);
+}
+
+.cake {
+    font-size: 85px;
+    margin: 20px 0;
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%,100% {transform: translateY(0);}
+    50% {transform: translateY(-15px);}
+}
+
+.message {
+    font-size: 15px;
+    line-height: 2.1;
+    margin: 22px 0;
+}
+
+.highlight {
+    font-weight: 700;
+    color: #fff5ae;
+}
+
+.divider {
+    width: 75%;
+    height: 1px;
+    background: rgba(255,255,255,.6);
+    margin: 30px auto;
+}
+
+.section-title {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    color: #fff3a6;
+    margin: 25px 0;
+}
+
+.nicknames {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 13px;
+    margin: 25px 0;
+}
+
+.nickname {
+    padding: 18px 8px;
+    border-radius: 18px;
+    background: rgba(255,255,255,.2);
+    border: 1px solid rgba(255,255,255,.35);
+    font-size: 17px;
+    font-weight: 600;
+    transition: .3s;
+}
+
+.nickname:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,.3);
+}
+
+.nickname:last-child {
+    grid-column: 1 / -1;
+}
+
+button {
+    border: none;
+    padding: 14px 24px;
+    border-radius: 50px;
+    background: white;
+    color: #ff4f81;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    margin: 8px 5px;
+    transition: .3s;
+    box-shadow: 0 5px 15px rgba(0,0,0,.15);
+}
+
+button:hover {
+    transform: scale(1.06);
+    background: #fff3a6;
+}
+
+.love-letter {
+    display: none;
+    text-align: left;
+    background: rgba(255,255,255,.19);
+    padding: 25px;
+    border-radius: 20px;
+    margin-top: 25px;
+    line-height: 2;
+    animation: appear 1s ease;
+}
+
+.love-letter h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 35px;
+    text-align: center;
+    margin-bottom: 20px;
+    color: #fff3a6;
+}
+
+.surprise {
+    display: none;
+    padding: 25px;
+    margin-top: 25px;
+    background: rgba(255,255,255,.2);
+    border-radius: 20px;
+    animation: appear 1s ease;
+    line-height: 2;
+}
+
+.surprise h2 {
+    font-family: 'Dancing Script', cursive;
+    font-size: 38px;
+    color: #fff3a6;
+}
+
+.footer {
+    margin-top: 35px;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.heart {
+    position: fixed;
+    bottom: -50px;
+    font-size: 25px;
+    animation: floatUp linear forwards;
+    pointer-events: none;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(30deg);
+        opacity: 0;
+    }
+}
+
+@media(max-width:480px) {
+    .container {
+        padding: 27px 16px;
+        border-radius: 23px;
+        margin: 20px auto;
+    }
+
+    .cake {font-size: 70px;}
+
+    .message {
+        font-size: 13px;
+        line-height: 2;
+    }
+
+    .nickname {
+        font-size: 14px;
+        padding: 15px 5px;
+    }
+
+    button {
+        padding: 13px 18px;
+        font-size: 12px;
+    }
+
+    .love-letter {
+        padding: 17px;
+        font-size: 13px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="top">
+        ❤️ A SPECIAL DAY FOR MY SPECIAL PERSON ❤️
+    </div>
+
+    <h1>Happy Birthday</h1>
+
+    <div class="name">Sundas! 💖</div>
+
+    <div class="cake">🎂</div>
+
+    <div class="message">
+
+        Today is not just your birthday.
+        It is the day someone incredibly special came into this world.
+
+        The day my favourite person was born.
+        The day the world became a little more beautiful.
+
+        And honestly, I feel like the luckiest husband
+        because I get to call you my wife. ❤️
+
+        <br><br>
+
+        My beautiful wife, my best friend,
+        my happiness, my peace, and my biggest blessing.
+
+        You are the person who makes me smile
+        even on the hardest days.
+
+        You make ordinary moments special
+        and simple memories unforgettable.
+
+        <br><br>
+
+        Sometimes you are sweet,
+        sometimes you are angry,
+        sometimes you are impossible to understand 😂
+
+        But whatever mood you are in,
+        you will always be my favourite person.
+
+        <br><br>
+
+        I wouldn't exchange a single moment with you
+        for anything in this entire world.
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        My Beautiful Girl ❤️
+    </h2>
+
+    <div class="message">
+
+        Today I want to remind you of something.
+
+        You are beautiful not only because of your face,
+        but because of your heart.
+
+        Your smile is my favourite view.
+        Your happiness is my favourite feeling.
+        Your voice is my favourite sound.
+
+        Even when we argue,
+        even when we disagree,
+        even when you annoy me for absolutely no reason 😂
+
+        I still wouldn't want anyone else beside me.
+
+        You are my today,
+        my tomorrow,
+        and my forever.
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        Your Special Nicknames 💕
+    </h2>
+
+    <p class="message">
+        You are not just Sundas.
+        You are my whole little world,
+        and you have so many special names in my heart.
+    </p>
+
+    <div class="nicknames">
+
+        <div class="nickname">
+            🥰 Bachaw
+        </div>
+
+        <div class="nickname">
+            👑 Rani
+        </div>
+
+        <div class="nickname">
+            💖 Skha Shkle
+        </div>
+
+        <div class="nickname">
+            😂 Lewani
+        </div>
+
+        <div class="nickname">
+            ❤️ Meral
+        </div>
+
+    </div>
+
+    <div class="message">
+
+        Bachaw, you are my little happiness.
+
+        <br><br>
+
+        Rani, because you will always be the queen
+        of my heart. 👑
+
+        <br><br>
+
+        Skha Shkle, because you have your own
+        special place in my life.
+
+        <br><br>
+
+        Lewani, because you can make me crazy
+        and still make me smile. 😂
+
+        <br><br>
+
+        Meral, because even this little name
+        reminds me how special you are to me.
+
+        <br><br>
+
+        No matter what I call you,
+        the meaning is always the same:
+
+        <span class="highlight">
+            YOU ARE MY FAVOURITE PERSON. ❤️
+        </span>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        My Birthday Wishes For You 🌸
+    </h2>
+
+    <div class="message">
+
+        I pray that Allah blesses you with
+        a long, beautiful, and healthy life.
+
+        May your heart always be peaceful.
+
+        May your eyes always shine with happiness.
+
+        May every difficulty become easier for you.
+
+        May every dream in your heart come true.
+
+        May Allah protect you from every sadness
+        and fill your life with endless blessings.
+
+        May you always have reasons to laugh,
+        reasons to smile, and reasons to feel loved.
+
+        And may I always be there
+        to celebrate every birthday with you.
+
+        Ameen. ❤️
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        A Promise From My Heart 💍
+    </h2>
+
+    <div class="message">
+
+        I cannot promise that every day will be perfect.
+
+        I cannot promise that we will never argue.
+
+        I cannot promise that I will never make mistakes.
+
+        But I can promise that I will keep choosing you.
+
+        I will keep trying to make you smile.
+
+        I will stand beside you in difficult times.
+
+        I will celebrate your happiness
+        and support you through your sadness.
+
+        I will keep making silly jokes,
+        annoying you,
+        and reminding you that you are loved.
+
+        <br><br>
+
+        Because loving you is not just about today.
+
+        It is about every tomorrow
+        that I hope to spend with you.
+
+    </div>
+
+    <div class="divider"></div>
+
+    <h2 class="section-title">
+        I Love You, Sundas! 💕
+    </h2>
+
+    <div class="message">
+
+        More than yesterday,
+        less than tomorrow.
+
+        You are my favourite chapter
+        in this beautiful story called life.
+
+        Happy Birthday, my Rani.
+
+        Happy Birthday, my Bachaw.
+
+        Happy Birthday, my Lewani.
+
+        Happy Birthday, my Meral.
+
+        Happy Birthday to my forever favourite girl.
+
+        <br><br>
+
+        <span class="highlight">
+            I LOVE YOU SO MUCH! ❤️😘
+        </span>
+
+    </div>
+
+    <div class="divider"></div>
+
+    <button onclick="celebrate()">
+        🎊 Celebrate Your Birthday
+    </button>
+
+    <button onclick="openLetter()">
+        💌 Open Your Love Letter
+    </button>
+
+    <button onclick="openSurprise()">
+        🎁 One More Surprise
+    </button>
+
+    <div class="love-letter" id="loveLetter">
+
+        <h2>My Dearest Sundas ❤️</h2>
+
+        My love,
+
+        <br><br>
+
+        I may not be the perfect husband.
+
+        I may forget little things,
+        make silly jokes,
+        and sometimes annoy you for absolutely no reason.
+
+        Sometimes I might not express my feelings
+        as beautifully as I should.
+
+        But please never doubt how important you are to me.
+
+        <br><br>
+
+        You are my favourite person to laugh with.
+
+        You are my favourite person to talk to.
+
+        You are my favourite person to annoy.
+
+        You are the person I want beside me
+        when life is beautiful
+        and when life becomes difficult.
+
+        <br><br>
+
+        Thank you for being part of my life.
+
+        Thank you for your love.
+
+        Thank you for your patience.
+
+        Thank you for every smile,
+        every laugh,
+        every hug,
+        and every beautiful memory.
+
+        <br><br>
+
+        If I could go back and choose someone
+        to spend my life with,
+        I would still choose you.
+
+        Not once.
+
+        Not twice.
+
+        But in every lifetime,
+        in every world,
+        and in every possible story.
+
+        <br><br>
+
+        Happy Birthday, my beautiful wife.
+
+        Keep smiling, keep shining,
+        and always remember that your husband
+        loves you more than words can explain.
+
+        <br><br>
+
+        <span class="highlight">
+            Forever yours,
+            with all my love. ❤️
+        </span>
+
+    </div>
+
+    <div class="surprise" id="surprise">
+
+        <h2>One Last Thing, My Rani! 👑</h2>
+
+        <p>
+            If I had a thousand wishes,
+            I would spend every single one
+            asking for your happiness.
+
+            <br><br>
+
+            If I had a thousand lifetimes,
+            I would want to spend every one with you.
+
+            <br><br>
+
+            And if I had to choose my favourite
+            person in the entire universe...
+
+            <br><br>
+
+            I wouldn't even need a second to think.
+
+            <br><br>
+
+            It would always be YOU.
+
+            <br><br>
+
+            Bachaw, Rani, Skha Shkle,
+            Lewani, Meral...
+
+            <br><br>
+
+            You are my one and only.
+
+            <br><br>
+
+            <span class="highlight">
+                HAPPY BIRTHDAY, MY LOVE! ❤️🎂
+            </span>
+        </p>
+
+    </div>
+
+    <div class="footer">
+
+        Made with endless love by your husband ❤️
+
+        <br>
+
+        Your personal troublemaker forever 😂
+
+        <br><br>
+
+        Forever and always,
+        just you and me. 💍
+
+    </div>
+
+</div>
+
+<script>
+
+// Birthday celebration
+function celebrate() {
+
+    if (typeof confetti !== "function") {
+        return;
+    }
+
+    let duration = 5000;
+    let end = Date.now() + duration;
+
+    (function frame() {
+
+        confetti({
+            particleCount: 6,
+            angle: 60,
+            spread: 70,
+            origin: {x: 0, y: 0.7},
+            colors: [
+                '#ffffff',
+                '#ffdf6c',
+                '#ff4f81',
+                '#c084fc'
+            ]
+        });
+
+        confetti({
+            particleCount: 6,
+            angle: 120,
+            spread: 70,
+            origin: {x: 1, y: 0.7},
+            colors: [
+                '#ffffff',
+                '#ffdf6c',
+                '#ff4f81',
+                '#c084fc'
+            ]
+        });
+
+        if (Date.now() < end) {
+            requestAnimationFrame(frame);
+        }
+
+    })();
+}
+
+// Love letter
+function openLetter() {
+
+    let letter = document.getElementById("loveLetter");
+
+    letter.style.display =
+        letter.style.display === "block"
+        ? "none"
+        : "block";
+
+    if (letter.style.display === "block") {
+        celebrate();
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+// Special surprise
+function openSurprise() {
+
+    let surprise = document.getElementById("surprise");
+
+    surprise.style.display =
+        surprise.style.display === "block"
+        ? "none"
+        : "block";
+
+    if (surprise.style.display === "block") {
+        celebrate();
+        surprise.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }
+}
+
+// Floating hearts
+const emojis = [
+    "❤️", "💕", "💖", "💗",
+    "💓", "💞", "✨", "🌸"
+];
+
+function createHeart() {
+
+    let heart = document.createElement("div");
+
+    heart.className = "heart";
+
+    heart.textContent =
+        emojis[Math.floor(Math.random() * emojis.length)];
+
+    heart.style.left = Math.random() * 100 + "vw";
+
+    heart.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 8000);
+}
+
+setInterval(createHeart, 650);
+
+// First birthday celebration
+window.addEventListener("load", () => {
+
+    setTimeout(() => {
+        celebrate();
+    }, 800);
+
+});
+
+</script>
+
+</body>
+</html>
